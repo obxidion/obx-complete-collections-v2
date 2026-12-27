@@ -21,6 +21,11 @@
     <FileVersion>1.0.1.0</FileVersion>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <AssemblyVersion>1.0.2.0</AssemblyVersion>
+    <FileVersion>1.0.2.0</FileVersion>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- ASP.NET Core comes from the Jellyfin server that loads the plugin. The old
          Microsoft.AspNetCore.Mvc 2.2.0 package used to be referenced here instead; it
@@ -34,7 +39,9 @@
 
   <ItemGroup>
     <None Remove="Configuration\configurationpage.html" />
-    <EmbeddedResource Include="Configuration\configurationpage.html" />
+    <EmbeddedResource Include="Configuration\configurationpage.html">
+      <LogicalName>Jellyfin.Plugin.AutoCollections.Configuration.configurationpage.html</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

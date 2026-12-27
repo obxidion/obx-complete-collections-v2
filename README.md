@@ -40,7 +40,7 @@ The catalog banner is included in this repository at `Jellyfin.Plugin.AutoCollec
 
 ```sh
 dotnet build Jellyfin.Plugin.AutoCollections/Jellyfin.Plugin.AutoCollections.csproj -c Release
-make zip
+make zip-catalog-12
 make zip-10-11
 ```
 

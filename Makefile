@@ -1,4 +1,4 @@
-export VERSION := 1.0.0.0
+export VERSION := 1.0.2.0
 export GITHUB_REPO := obxidion/obx-complete-collections-v2
 export FILE := obx-complete-collections-v2-${VERSION}.zip
 export VERSION_10_11 := 1.0.1.0
@@ -12,6 +12,13 @@ zip:
 
 csum:
 	md5sum "${FILE}"
+
+zip-catalog-12:
+	mkdir -p releases
+	zip -j "releases/${FILE}" Jellyfin.Plugin.AutoCollections/bin/Release/net10.0/Jellyfin.Plugin.ObxCompleteCollectionsV2.dll
+
+csum-catalog-12:
+	md5sum "releases/${FILE}"
 
 zip-10-11:
 	mkdir -p releases

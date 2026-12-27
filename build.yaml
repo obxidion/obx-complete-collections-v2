@@ -1,7 +1,7 @@
 ---
 name: "obx-complete-collections-v2"
 guid: "9c9b6e0a-12bb-4a8b-b2f9-d8f7b94bb0f1"
-version: "1.0.0.0"
+version: "1.0.2.0"
 jellyfin_version: "12.0.0" # The earliest binary-compatible version
 owner: "obxidion"
 nicename: "OBX Complete Collections V2"
