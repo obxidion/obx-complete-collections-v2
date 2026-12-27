@@ -1,4 +1,4 @@
-# Auto Collections — Usage Guide
+# OBX Complete Collections V2 — Usage Guide
 
 Everything the plugin can match on, how to write the rules, and worked examples.
 For what the plugin is and how to install it, see the [README](README.md).
@@ -36,6 +36,7 @@ For what the plugin is and how to install it, see the [README](README.md).
 - **Studio**: Collect content from specific studios
 - **Actor**: Find all content featuring specific actors
 - **Director**: Group content by director
+- **Franchise**: Match multiple title fragments separated by `|` as one collection
 - **Writer**: Group content by writer
 - **Producer**: Group content by producer
 - **Tag**: Match items with specific tags - uses exact matching
@@ -240,8 +241,8 @@ It flags the cases that normally mean a rule is not doing what was intended:
 
 ### Simple Collections Setup
 
-1. Navigate to `Dashboard -> Plugins -> My Plugins -> Auto Collections`
-2. Choose match type: Title, Genre, Studio, Actor, Director, Writer, or Tag
+1. Navigate to `Dashboard -> Plugins -> My Plugins -> OBX Complete Collections V2`
+2. Choose match type: Title, Genre, Studio, Actor, Director, Writer, Franchise, or Tag
 3. Set media type filter: All, Movies only, or Shows only
 4. Enter search string
 5. Configure case sensitivity, and tick **Exact** to require the whole value to match rather than any part of it
@@ -352,12 +353,12 @@ First-time users receive example collections:
 ### Endpoints
 
 #### Collection Management
-- `POST /AutoCollections/AutoCollections` - Trigger collection sync
-- `POST /AutoCollections/Preview` - Preview one collection without changing anything
-- `POST /AutoCollections/PreviewAll` - Preview every collection in the posted configuration
-- `GET /AutoCollections/ExportConfiguration` - Export configuration as JSON
-- `POST /AutoCollections/ImportConfiguration` - Import configuration (overwrite)
-- `POST /AutoCollections/AddConfiguration` - Add configuration (merge)
+- `POST /ObxCompleteCollectionsV2/AutoCollections` - Trigger collection sync
+- `POST /ObxCompleteCollectionsV2/Preview` - Preview one collection without changing anything
+- `POST /ObxCompleteCollectionsV2/PreviewAll` - Preview every collection in the posted configuration
+- `GET /ObxCompleteCollectionsV2/ExportConfiguration` - Export configuration as JSON
+- `POST /ObxCompleteCollectionsV2/ImportConfiguration` - Import configuration (overwrite)
+- `POST /ObxCompleteCollectionsV2/AddConfiguration` - Add configuration (merge)
 
 ### Configuration Format
 ```json

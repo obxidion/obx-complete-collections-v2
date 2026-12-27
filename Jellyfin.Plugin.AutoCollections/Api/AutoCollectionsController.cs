@@ -40,7 +40,7 @@ namespace Jellyfin.Plugin.AutoCollections.Api
     // whole library, and Export/Import/AddConfiguration read and overwrite plugin settings.
     // Without this the controller inherits no policy at all and answers anonymous callers.
     [Authorize(Policy = Policies.RequiresElevation)]
-    [Route("AutoCollections")]
+    [Route("ObxCompleteCollectionsV2")]
     [Produces(MediaTypeNames.Application.Json)]
 
 

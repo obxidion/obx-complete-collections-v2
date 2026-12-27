@@ -1,15 +1,15 @@
 ---
-name: "jellyfin-plugin-auto-collections"
-guid: "06ebf4a9-1326-4327-968d-8da00e1ea2eb"
-version: "0.0.9.0" # Please increment with each pull request
+name: "obx-complete-collections-v2"
+guid: "9c9b6e0a-12bb-4a8b-b2f9-d8f7b94bb0f1"
+version: "1.0.0.0"
 jellyfin_version: "12.0.0" # The earliest binary-compatible version
-owner: "jellyfin"
-nicename: "Auto Collections"
-description: "Automatically create Auto Collections based on matching strings in the metadata."
-overview: "Automatically create Auto Collections based on matching strings in the metadata."
-category: "Metadata"
+owner: "obxidion"
+nicename: "OBX Complete Collections V2"
+description: "Build mixed movie and TV collections by actor, director, and franchise aliases."
+overview: "Build mixed movie and TV collections by actor, director, and franchise aliases."
+category: "General"
 artifacts:
-  - "Jellyfin.Plugin.AutoCollections.dll"
+  - "Jellyfin.Plugin.ObxCompleteCollectionsV2.dll"
 build_type: "dotnet"
 dotnet_configuration: "Release"
 dotnet_framework: "net10.0"

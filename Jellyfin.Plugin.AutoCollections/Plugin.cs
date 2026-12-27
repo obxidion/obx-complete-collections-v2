@@ -85,6 +85,8 @@ namespace Jellyfin.Plugin.AutoCollections
                 // Add default collections for first-time users
                 Configuration.TitleMatchPairs = new List<TitleMatchPair>
                 {
+                    new TitleMatchPair("Alien|Prometheus|Alien: Earth|AVP|Alien vs. Predator|Aliens vs. Predator", "Alien Universe", false, MatchType.Franchise),
+                    new TitleMatchPair("Jurassic|Jurassic World", "Jurassic Saga", false, MatchType.Franchise),
                     new TitleMatchPair("Marvel", "Marvel Universe"),
                     new TitleMatchPair("Star Wars", "Star Wars Collection"),
                     new TitleMatchPair("Harry Potter", "Harry Potter Series"),
@@ -163,12 +165,12 @@ namespace Jellyfin.Plugin.AutoCollections
             #pragma warning restore CS0618
         }
 
-        public override string Name => "Auto Collections";
+        public override string Name => "OBX Complete Collections V2";
 
         public static Plugin Instance { get; private set; }        public override string Description
-            => "Enables creation of Auto Collections based on simple criteria or advanced boolean expressions with custom collection names";        
+            => "Builds complete Jellyfin collections by actor, director, franchise, title and advanced rules.";        
         
-        private readonly Guid _id = new Guid("06ebf4a9-1326-4327-968d-8da00e1ea2eb");
+        private readonly Guid _id = new Guid("9c9b6e0a-12bb-4a8b-b2f9-d8f7b94bb0f1");
         public override Guid Id => _id;
 
         public IEnumerable<PluginPageInfo> GetPages()
@@ -177,7 +179,7 @@ namespace Jellyfin.Plugin.AutoCollections
             {
                 new PluginPageInfo
                 {
-                    Name = "Auto Collections",
+                    Name = "OBX Complete Collections V2",
                     EmbeddedResourcePath = GetType().Namespace + ".Configuration.configurationpage.html"
                 }
             };

@@ -1,63 +1,48 @@
-# Jellyfin Auto Collections Plugin
+# OBX Complete Collections V2
 
-A powerful Jellyfin plugin that automatically creates and maintains dynamic collections based on flexible criteria. This enhanced fork extends the original Smart Collections plugin with advanced boolean expression support and comprehensive filtering options.
+OBX Complete Collections V2 automatically builds and maintains Jellyfin collections from your media library. Rules can match titles, genres, studios, tags, actors, directors, writers, or entire franchises. A single rule can include both movies and TV series.
 
-## 🎯 Overview
+## Features
 
-The Auto Collections plugin enables you to create smart collections that automatically update as your library changes. Collections can be based on simple criteria or complex boolean expressions, allowing for highly specific and dynamic organization of your media library.
+- **Actor and director collections** — find matching people across movie and series metadata.
+- **Franchise collections** — match several title fragments as one rule using `|` between aliases.
+- **Mixed media** — select All to place movies and TV series in the same collection.
+- **Preview before sync** — review expected additions and removals before changing collections.
+- **Advanced rules** — combine metadata criteria with boolean expressions.
+- **Configuration portability** — export, import, or merge rule sets as JSON.
 
-Collections come in two flavours:
+Example franchise aliases:
 
-- **Simple collections** — pick a criterion (title, genre, studio, actor, director, writer or tag), a media type and a search string.
-- **Advanced collections** — write a boolean expression combining any of the criteria with `AND`, `OR`, `NOT` and brackets, for example `STUDIO "Marvel Studios" OR TAG "mcu"`.
+| Collection | Match type | Aliases |
+| --- | --- | --- |
+| Alien Universe | Franchise | `Alien|Prometheus|Alien: Earth|AVP|Alien vs. Predator|Aliens vs. Predator` |
+| Jurassic Saga | Franchise | `Jurassic|Jurassic World` |
 
-Either kind re-evaluates on every sync, so collections keep themselves current as the library changes. A **Preview** button shows exactly what a rule would add and remove before anything is written.
+Aliases are case-insensitive by default and match a fragment in the title. Review the preview to check what your library metadata will match. You can adjust aliases to fit your own naming and metadata.
 
-📖 **[Usage guide, full criteria reference and examples →](USAGE.md)**
+## Install in Jellyfin
 
-## 🚀 Installation
+1. Open **Dashboard → Plugins → Repositories**.
+2. Add a repository named **OBX Complete Collections V2** with this URL:
+   `https://raw.githubusercontent.com/obxidion/obx-complete-collections-v2/main/manifest.json`
+3. Save the repository, open **Catalog**, find **OBX Complete Collections V2**, and install it.
+4. Restart Jellyfin and open the plugin's settings page.
 
-1. In Jellyfin, go to `Dashboard -> Plugins -> Catalog`
-2. Add repository: `@KeksBombe (Auto Collections)`
-3. Repository URL: `https://raw.githubusercontent.com/KeksBombe/jellyfin-plugin-auto-collections/refs/heads/main/manifest.json`
-4. Click "Save"
-5. Search for "Auto Collections" and install
-6. Restart Jellyfin
+The catalog banner is included in this repository at `Jellyfin.Plugin.AutoCollections/Images/OBXBanner.jpg`.
 
-## 📋 Requirements
+## Requirements
 
-- **Jellyfin**: Version 12.0 or later
-- **Permissions**: Plugin requires collection management permissions
+- Jellyfin Server 12.0 or later.
+- Collection management enabled for the server.
+- This release targets Jellyfin 12 / .NET 10.
 
-> Jellyfin 12 moved the server to .NET 10, so a single plugin binary can no longer
-> serve both server lines. Releases `0.0.8.0` and newer target Jellyfin 12; stay on
-> `0.0.7.0` for Jellyfin 10.11. The plugin catalog offers each server the matching
-> release automatically.
+## Build from source
 
-## Share your config or find something cool!
+```sh
+dotnet build Jellyfin.Plugin.AutoCollections/Jellyfin.Plugin.AutoCollections.csproj -c Release
+make zip
+```
 
-Working configurations shared by other users, and a place to contribute your own:
-https://github.com/KeksBombe/jellyfin-auto-collections-configs/tree/main
+## License and attribution
 
-## 🤝 Contributing
-
-Contributions welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project maintains the same license as the original Smart Collections plugin by johnpc.
-
-## 🙏 Credits
-
-- **Original Plugin**: [johnpc/jellyfin-plugin-smart-collections](https://github.com/johnpc/jellyfin-plugin-smart-collections)
-- **Enhanced Fork**: [KeksBombe/jellyfin-plugin-auto-collections](https://github.com/KeksBombe/jellyfin-plugin-auto-collections)
-- **Community**: Thanks to all contributors and users
-
----
-
-**Note**: All images in this repository are mock-up examples for demonstration purposes only. No copyrighted material is included or referenced.
+This project is based on [KeksBombe's Jellyfin Auto Collections plugin](https://github.com/KeksBombe/jellyfin-plugin-auto-collections), which in turn builds on the Smart Collections plugin by johnpc. The inherited source is distributed under the MIT License; the original copyright and license notice are retained in `LICENSE`. OBX-specific changes add mixed-media franchise alias matching, the OBX identity, settings-page styling, and the supplied banner.

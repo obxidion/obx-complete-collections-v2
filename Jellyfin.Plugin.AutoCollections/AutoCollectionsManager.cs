@@ -266,11 +266,20 @@ namespace Jellyfin.Plugin.AutoCollections
                 !string.IsNullOrEmpty(candidate) && (exactMatch
                     ? candidate.Equals(matchString, comparison)
                     : candidate.Contains(matchString, comparison));
+
+            var franchiseTerms = matchType == Configuration.MatchType.Franchise
+                ? matchString.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                : Array.Empty<string>();
             
             // Filter movies based on match type
             return matchType switch
             {
                 Configuration.MatchType.Title => allMovies.Where(movie => Matches(movie.Name)),
+
+                Configuration.MatchType.Franchise => allMovies.Where(movie =>
+                    !string.IsNullOrEmpty(movie.Name) && franchiseTerms.Any(term => exactMatch
+                        ? movie.Name.Equals(term, comparison)
+                        : movie.Name.Contains(term, comparison))),
                 
                 Configuration.MatchType.Genre => allMovies.Where(movie => 
                     movie.Genres != null && movie.Genres.Any(Matches)),
@@ -310,10 +319,19 @@ namespace Jellyfin.Plugin.AutoCollections
                             ? candidate.Equals(matchString, comparison)
                             : candidate.Contains(matchString, comparison));
 
+                    var franchiseTerms = matchType == Configuration.MatchType.Franchise
+                        ? matchString.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        : Array.Empty<string>();
+
                     // Filter series based on match type
                     return matchType switch
                     {
                         Configuration.MatchType.Title => allSeries.Where(series => Matches(series.Name)),
+
+                        Configuration.MatchType.Franchise => allSeries.Where(series =>
+                            !string.IsNullOrEmpty(series.Name) && franchiseTerms.Any(term => exactMatch
+                                ? series.Name.Equals(term, comparison)
+                                : series.Name.Contains(term, comparison))),
                         
                         Configuration.MatchType.Genre => allSeries.Where(series => 
                             series.Genres != null && series.Genres.Any(Matches)),
@@ -1592,6 +1610,7 @@ namespace Jellyfin.Plugin.AutoCollections
                 Configuration.MatchType.Director => "director",
                 Configuration.MatchType.Tag => "tag",
                 Configuration.MatchType.Writer => "writer",
+                Configuration.MatchType.Franchise => "franchise",
                 _ => "title"
             };
             

@@ -1,15 +1,15 @@
-export VERSION := 0.0.9.0
-export GITHUB_REPO := KeksBombe/jellyfin-plugin-auto-collections
-export FILE := auto-collections-${VERSION}.zip
+export VERSION := 1.0.0.0
+export GITHUB_REPO := obxidion/obx-complete-collections-v2
+export FILE := obx-complete-collections-v2-${VERSION}.zip
 
 build:
-	dotnet build
+	dotnet build Jellyfin.Plugin.AutoCollections/Jellyfin.Plugin.AutoCollections.csproj -c Release
 
 zip:
-	zip "${FILE}" Jellyfin.Plugin.AutoCollections/bin/Debug/net10.0/Jellyfin.Plugin.AutoCollections.dll
+	zip "${FILE}" Jellyfin.Plugin.AutoCollections/bin/Release/net10.0/Jellyfin.Plugin.ObxCompleteCollectionsV2.dll
 
 csum:
-	md5sum "${FILE} ""
+	md5sum "${FILE}"
 
 create-tag:
 	git tag ${VERSION}

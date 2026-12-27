@@ -66,7 +66,8 @@ namespace Jellyfin.Plugin.AutoCollections.Configuration
         Actor = 3,   // Match by actor
         Director = 4, // Match by director
         Tag = 5,     // Match by tag
-        Writer = 6   // Match by writer
+        Writer = 6,  // Match by writer
+        Franchise = 7 // Match title aliases as one franchise
     }
     
     // How the items inside a collection are ordered

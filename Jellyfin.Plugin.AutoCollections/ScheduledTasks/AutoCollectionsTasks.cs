@@ -48,9 +48,9 @@ namespace Jellyfin.Plugin.AutoCollections.ScheduledTasks
                 Type = TaskTriggerInfoType.IntervalTrigger,
                 IntervalTicks = TimeSpan.FromHours(24).Ticks
             };
-        }        public string Name => "Auto Collections";
-        public string Key => "AutoCollections";
-        public string Description => "Enables creation of Auto Collections based on simple criteria or advanced boolean expressions";
-        public string Category => "Auto Collections";
+        }        public string Name => "OBX Complete Collections V2";
+        public string Key => "ObxCompleteCollectionsV2";
+        public string Description => "Builds complete movie and TV collections from actor, director, franchise, or advanced rules";
+        public string Category => "OBX Complete Collections V2";
     }
 }

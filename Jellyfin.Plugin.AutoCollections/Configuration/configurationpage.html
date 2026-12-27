@@ -1,8 +1,72 @@
 <!doctype html>
 <html>
   <head>
-    <title>Auto Collections</title>
-    <style>      
+    <title>OBX Complete Collections V2</title>
+    <style>
+      .pluginConfigurationPage {
+        --obx-ink: #d8e5e8;
+        --obx-muted: #8da4aa;
+        --obx-cyan: #18c7da;
+        --obx-panel: #101d22;
+        color: var(--obx-ink);
+      }
+      .obx-hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 0 22px;
+        padding: 26px 28px;
+        border: 1px solid rgba(24, 199, 218, .3);
+        border-left: 4px solid var(--obx-cyan);
+        border-radius: 10px;
+        background: radial-gradient(ellipse at 95% 5%, rgba(24,199,218,.17), transparent 42%), linear-gradient(120deg, #0b171c, #10242a 68%, #0b171c);
+        box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      }
+      .obx-eyebrow {
+        color: var(--obx-cyan);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .obx-hero h2 { margin: 8px 0 6px; font-size: 1.7em; }
+      .obx-hero p { margin: 0; color: #a9bdc2; }
+      .obx-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .obx-feature {
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid rgba(165,195,201,.1);
+        border-radius: 8px;
+        background: rgba(4,12,15,.48);
+        color: #d7e4e7;
+        font-size: 13px;
+      }
+      .obx-feature strong { color: #57d7a2; margin-right: 7px; }
+      .sectionTitleContainer { border-bottom: 1px solid rgba(24,199,218,.24); padding-bottom: 12px; }
+      .title-match-container, .expression-container {
+        padding: 12px !important;
+        border: 1px solid rgba(165,195,201,.12);
+        border-left: 2px solid rgba(24,199,218,.55);
+        background: #101d22 !important;
+      }
+      .section-divider { border-color: rgba(24,199,218,.24); }
+      .help-text, .fieldDescription { color: var(--obx-muted); }
+      .preview-panel { border: 1px solid rgba(24,199,218,.16); background: #0b171c; }
+      .obx-import-panel {
+        margin: 20px 0;
+        padding: 16px;
+        border: 1px solid rgba(24,199,218,.18);
+        border-radius: 8px;
+        background: #101d22;
+      }
+      @media (max-width: 700px) {
+        .obx-feature-grid { grid-template-columns: 1fr; }
+        .obx-hero { padding: 20px; }
+      }
     .title-match-container {
         margin-bottom: 10px;
         display: flex;
@@ -106,18 +170,28 @@
       <div data-role="content">
         <div class="content-primary">
           <form class="tbsConfigurationPage">
+            <div class="obx-hero">
+              <div class="obx-eyebrow">Jellyfin collection automation</div>
+              <h2>OBX Complete Collections V2</h2>
+              <p>Keep movies and TV series together across actors, directors, and entire franchises.</p>
+              <div class="obx-feature-grid">
+                <div class="obx-feature"><strong>●</strong> Actor &amp; director collections</div>
+                <div class="obx-feature"><strong>●</strong> Multi-title franchise matching</div>
+                <div class="obx-feature"><strong>●</strong> Movies + TV series in one set</div>
+              </div>
+            </div>
             <div class="sectionTitleContainer flex align-items-center">
-              <h2 class="sectionTitle">Auto Collections</h2>
+              <h2 class="sectionTitle">Collection Rules</h2>
               <a
                 is="emby-linkbutton"
                 class="raised button-alt headerHelpButton emby-button"
                 target="_blank"
-                href="https://github.com/KeksBombe/jellyfin-plugin-auto-collections/blob/main/README.md"
+                href="https://github.com/obxidion/obx-complete-collections-v2/blob/main/README.md"
               >Help</a>
             </div>
             <div class="verticalSection">
               <div class="inputContainer">                <label class="inputLabel inputLabelUnfocused" for="title-match-pairs">Simple Collections:</label>
-                <div class="help-text">Create collections based on a simple string match. Select the type (Title, Studio, Genre, Actor, or Director), choose media type (All, Movies, or Shows), enter the string to match, and provide a collection name.</div>
+                <div class="help-text">Choose Actor, Director, or Franchise to build collections across movies and series. For franchise aliases, separate title fragments with | — for example Alien|AVP|Alien: Earth.</div>
                 <div id="title-match-pairs"></div>
               </div>
               
@@ -127,13 +201,13 @@
                 type="button"
                 class="raised add-title-match-button"
               >
-                <span>Add Simple Collection</span>              </button>              <div style="margin: 20px 0 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: rgba(0,0,0,0.03);">
+                <span>Add Simple Collection</span>              </button>              <div class="obx-import-panel">
                 <h3 style="margin-top: 0; margin-bottom: 10px;">Import/Export Configuration</h3>
                 <p style="margin-bottom: 15px; font-size: 0.9em; color: #555;">
                   Export your current configuration to a JSON file or import a configuration from a JSON file.
                 </p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <button id="export-config-btn" is="emby-button" type="button" class="raised button-submit">
+              <button id="export-config-btn" is="emby-button" type="button" class="raised button-submit">
                     <span>Export Config (JSON)</span>
                   </button>
                   <button id="import-overwrite-config-btn" is="emby-button" type="button" class="raised button-submit">
@@ -237,7 +311,7 @@
               id="sync-Auto-collections"
               onclick="execute()"
             >
-              <span>Sync Auto Collections</span>
+              <span>Sync Collections</span>
             </button>
           </form>
         </div>
@@ -247,7 +321,7 @@
 
         // Plugin configuration comes back with enums as either their name or their number,
         // so both have to be understood. Names must stay in enum order.
-        const MATCH_TYPE_NAMES = ['Title', 'Genre', 'Studio', 'Actor', 'Director', 'Tag', 'Writer'];
+        const MATCH_TYPE_NAMES = ['Title', 'Genre', 'Studio', 'Actor', 'Director', 'Tag', 'Writer', 'Franchise'];
         const MEDIA_TYPE_NAMES = ['All', 'Movies', 'Series'];
         const SORT_BY_NAMES = ['ReleaseYear', 'DateAdded', 'Name', 'CommunityRating', 'Runtime', 'Random'];
         const SORT_ORDER_NAMES = ['Descending', 'Ascending'];
@@ -406,7 +480,7 @@
 
             ApiClient.ajax({
               type: 'POST',
-              url: ApiClient.getUrl('/AutoCollections/Preview'),
+              url: ApiClient.getUrl('/ObxCompleteCollectionsV2/Preview'),
               data: JSON.stringify(payload),
               contentType: 'application/json',
               dataType: 'json'
@@ -563,7 +637,8 @@
             { value: '3', text: 'Actor' },
             { value: '4', text: 'Director' },
             { value: '5', text: 'Tag' },
-            { value: '6', text: 'Writer' }
+            { value: '6', text: 'Writer' },
+            { value: '7', text: 'Franchise' }
           ];
           
           options.forEach(opt => {
@@ -642,6 +717,9 @@
                   break;
                 case 4: // Director
                   input.placeholder = 'Director name to match (e.g. Spielberg, Nolan)';
+                  break;
+                case 7: // Franchise
+                  input.placeholder = 'Aliases separated by | (e.g. Alien|AVP|Alien: Earth)';
                   break;
                 default: // Title
                   input.placeholder = 'Text in title to match';
@@ -764,7 +842,7 @@
         }
           function loadConfig() {
           window.ApiClient.getPluginConfiguration(
-            "06ebf4a9-1326-4327-968d-8da00e1ea2eb"
+            "9c9b6e0a-12bb-4a8b-b2f9-d8f7b94bb0f1"
           ) // Plugin Id
             .then(function (config) {
               document.querySelector("#delete-orphaned-collections").checked =
@@ -907,7 +985,7 @@
           const config = buildConfigPayload();
           
           window.ApiClient.updatePluginConfiguration(
-            "06ebf4a9-1326-4327-968d-8da00e1ea2eb",
+            "9c9b6e0a-12bb-4a8b-b2f9-d8f7b94bb0f1",
             config
           )
             .then(() => alert("Update success"))
@@ -919,11 +997,11 @@
         
         function execute() {
           var request = {
-            url: ApiClient.getUrl("/AutoCollections/AutoCollections"),
+            url: ApiClient.getUrl("/ObxCompleteCollectionsV2/AutoCollections"),
             type: "POST"
           };
 
-          Dashboard.alert("Executing Auto Collections...");
+          Dashboard.alert("Syncing OBX Complete Collections...");
 
           ApiClient.fetch(request)
             .catch(function () {
@@ -974,7 +1052,7 @@
 
           ApiClient.ajax({
             type: 'POST',
-            url: ApiClient.getUrl('/AutoCollections/PreviewAll'),
+            url: ApiClient.getUrl('/ObxCompleteCollectionsV2/PreviewAll'),
             data: JSON.stringify(collectConfigFromPage()),
             contentType: 'application/json',
             dataType: 'json'
@@ -1093,7 +1171,7 @@
 
         // Export config logic
         document.getElementById('export-config-btn').addEventListener('click', function() {
-          fetch(ApiClient.getUrl('AutoCollections/ExportConfiguration'), {
+          fetch(ApiClient.getUrl('ObxCompleteCollectionsV2/ExportConfiguration'), {
             method: 'GET',
             headers: authHeaders({ 'Accept': 'application/json' })
           })
@@ -1105,7 +1183,7 @@
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'auto-collections-config.json';
+            a.download = 'obx-complete-collections-v2-config.json';
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -1126,7 +1204,7 @@
         });
 
         document.getElementById('import-overwrite-config-input').addEventListener('change', function(event) {
-          handleImportFile(event, 'AutoCollections/ImportConfiguration', 'overwrite');
+          handleImportFile(event, 'ObxCompleteCollectionsV2/ImportConfiguration', 'overwrite');
         });
 
         // Import add/merge config logic
@@ -1135,7 +1213,7 @@
         });
 
         document.getElementById('import-add-config-input').addEventListener('change', function(event) {
-          handleImportFile(event, 'AutoCollections/AddConfiguration', 'merge');
+          handleImportFile(event, 'ObxCompleteCollectionsV2/AddConfiguration', 'merge');
         });
 
         function handleImportFile(event, endpoint, mode) {
