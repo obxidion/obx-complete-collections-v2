@@ -9,6 +9,14 @@
         "category": "General",
         "versions": [
             {
+                "version": "1.0.1.0",
+                "changelog": "Adds a .NET 9 build for Jellyfin 10.11 servers.",
+                "targetAbi": "10.11.0.0",
+                "sourceUrl": "https://raw.githubusercontent.com/obxidion/obx-complete-collections-v2/main/releases/obx-complete-collections-v2-1.0.1.0.zip",
+                "checksum": "a0d16edc71869c6c9d3ade5cc10e4698",
+                "timestamp": "2026-12-27T07:01:00Z"
+            },
+            {
                 "version": "1.0.0.0",
                 "changelog": "Initial OBX release with mixed-media franchise alias matching and refreshed configuration UI.",
                 "targetAbi": "12.0.0.0",

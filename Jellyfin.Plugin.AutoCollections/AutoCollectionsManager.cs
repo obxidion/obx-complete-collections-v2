@@ -1042,9 +1042,14 @@ namespace Jellyfin.Plugin.AutoCollections
             catch (Exception ex) when (IsServerIncompatibility(ex))
             {
                 // The server exposes a different API surface than the one this plugin was built
-                // against - almost always a Jellyfin older than 12.0.
+                // against - almost always a Jellyfin older than its binary-compatible target.
+#if NET9_0
+                _logger.LogError(ex,
+                    "Auto Collections could not run against this Jellyfin server. This plugin version requires Jellyfin 10.11 or newer; please update the server or install a plugin release matching it");
+#else
                 _logger.LogError(ex,
                     "Auto Collections could not run against this Jellyfin server. This plugin version requires Jellyfin 12.0 or newer; please update the server or install a plugin release matching it");
+#endif
                 throw;
             }
             finally
@@ -1802,7 +1807,7 @@ namespace Jellyfin.Plugin.AutoCollections
             // it a raw name therefore silently misses everyone whose name differs from the
             // query in case, diacritics or punctuation ("Steven Spielberg", "Kieslowski",
             // "Robert Downey Jr."), so normalize the needle exactly the way the server did.
-            var cleanNeedle = nameToMatch.GetCleanValue();
+            var cleanNeedle = JellyfinCompat.GetCleanValue(nameToMatch);
 
             if (string.IsNullOrEmpty(cleanNeedle))
             {
@@ -1836,8 +1841,8 @@ namespace Jellyfin.Plugin.AutoCollections
             // consistent with what the query already did.
             return candidates
                 .Where(p => exactMatch
-                    ? string.Equals(p.Name!.GetCleanValue(), cleanNeedle, StringComparison.Ordinal)
-                    : p.Name!.GetCleanValue().Contains(cleanNeedle, StringComparison.Ordinal))
+                    ? string.Equals(JellyfinCompat.GetCleanValue(p.Name!), cleanNeedle, StringComparison.Ordinal)
+                    : JellyfinCompat.GetCleanValue(p.Name!).Contains(cleanNeedle, StringComparison.Ordinal))
                 .ToList();
         }
 

@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
     <IsPackable>true</IsPackable>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
@@ -12,9 +12,13 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- Lowest Jellyfin the plugin is built against. Overridable so the build can be
-         checked against newer 12.0.x releases: dotnet build -p:JellyfinVersion=12.0.1 -->
-    <JellyfinVersion Condition="'$(JellyfinVersion)' == ''">12.0.0</JellyfinVersion>
+    <JellyfinVersion Condition="'$(TargetFramework)' == 'net9.0' and '$(JellyfinVersion)' == ''">10.11.0</JellyfinVersion>
+    <JellyfinVersion Condition="'$(TargetFramework)' == 'net10.0' and '$(JellyfinVersion)' == ''">12.0.0</JellyfinVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net9.0'">
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
