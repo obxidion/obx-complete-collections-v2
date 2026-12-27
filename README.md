@@ -32,15 +32,16 @@ The catalog banner is included in this repository at `Jellyfin.Plugin.AutoCollec
 
 ## Requirements
 
-- Jellyfin Server 12.0 or later.
+- Jellyfin Server 10.11.x or 12.0+.
 - Collection management enabled for the server.
-- This release targets Jellyfin 12 / .NET 10.
+- Jellyfin 10.11 uses the .NET 9 package; Jellyfin 12 uses the .NET 10 package. The repository manifest lists the matching package for each server ABI.
 
 ## Build from source
 
 ```sh
 dotnet build Jellyfin.Plugin.AutoCollections/Jellyfin.Plugin.AutoCollections.csproj -c Release
-make zip
+make zip-catalog-12
+make zip-10-11
 ```
 
 ## License and attribution
